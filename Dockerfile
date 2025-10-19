@@ -1,4 +1,8 @@
+
 FROM node:16.20.1-bookworm as frontend-builder
+# Increase timeout for pip and poetry to avoid network timeouts
+ENV PIP_DEFAULT_TIMEOUT=120
+ENV POETRY_HTTP_TIMEOUT=120
 
 RUN npm install --global --force yarn@1.22.19
 

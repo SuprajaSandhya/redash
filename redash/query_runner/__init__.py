@@ -3,6 +3,7 @@ from collections import defaultdict
 from contextlib import ExitStack
 from functools import wraps
 
+
 import sqlparse
 from dateutil import parser
 from rq.timeouts import JobTimeoutException
@@ -434,7 +435,7 @@ def get_configuration_schema_for_query_runner_type(query_runner_type):
 def import_query_runners(query_runner_imports):
     for runner_import in query_runner_imports:
         __import__(runner_import)
-
+    
 
 def guess_type(value):
     if isinstance(value, bool):
